@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trishula-secret-sentinel"
+version = "1.0.0"
+description = "Air-gapped secret scanner. 34 patterns, Shannon entropy analysis, SHA3-512 Merkle attestation. Zero dependencies."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Trishula Software", email = "trishulasoftware@gmail.com" }
+]
+keywords = ["secret-scanner", "security", "credentials", "mcp", "static-analysis", "sovereign", "zero-dependencies"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://trishulasoftware.github.io"
+Repository = "https://github.com/TrishulaSoftware/trishula-secret-sentinel"
+Documentation = "https://github.com/TrishulaSoftware/trishula-secret-sentinel#readme"
+
+[project.scripts]
+secret-sentinel = "secret_sentinel:main"
+trishula-secret-sentinel = "secret_sentinel:main"
+sentinel-mcp = "mcp_server:main"
+
+[tool.setuptools]
+py-modules = ["secret_sentinel", "mcp_server"]

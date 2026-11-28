@@ -1,0 +1,45 @@
+name: CI Verify (Secret Sentinel Continuous Integration)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: SQA Test Suite & Zero-Dep Gate (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Zero External Dependencies & Syntax Compilation
+        run: |
+          python -m py_compile secret_sentinel.py mcp_server.py test_sentinel.py
+
+      - name: Run 102-Point SQA Test Suite
+        run: |
+          python test_sentinel.py
+
+      - name: Verify CLI Execution
+        run: |
+          python secret_sentinel.py --help
+          python -m pip install .
+          secret-sentinel --help

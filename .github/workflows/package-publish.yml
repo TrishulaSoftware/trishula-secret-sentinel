@@ -1,0 +1,108 @@
+name: Package Publish (PyPI Trusted Publishing & Release)
+
+on:
+  push:
+    tags: [ 'v*.*.*' ]
+  workflow_dispatch:
+    inputs:
+      publish_to_pypi:
+        description: 'Publish verified build artifacts to PyPI'
+        required: true
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  build-and-attest:
+    name: Build PEP 517 Wheel, Sdist & Cryptographic Attestations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools & twine
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+
+      - name: Build Source Distribution (.tar.gz) and Binary Wheel (.whl)
+        run: |
+          python -m build
+
+      - name: Verify Package Metadata & Distribution Validity (twine)
+        run: |
+          twine check --strict dist/*
+
+      - name: Generate Cryptographic SHA-256 Checksums
+        run: |
+          mkdir -p checksums
+          cd dist
+          sha256sum * > ../checksums/SHA256SUMS
+          cat ../checksums/SHA256SUMS
+
+      - name: Upload Build Artifacts to Actions
+        uses: actions/upload-artifact@v7
+        with:
+          name: pypi-release-artifacts
+          path: |
+            dist/*
+            checksums/*
+          retention-days: 30
+
+      - name: Create GitHub Release with Attached Provenance (Tags Only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/*
+            checksums/*
+          generate_release_notes: true
+
+  publish-pypi:
+    name: Publish to PyPI via OIDC Trusted Publishing
+    needs: build-and-attest
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_to_pypi == true || inputs.publish_to_pypi == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/trishula-secret-sentinel
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download Built Distribution Artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: pypi-release-artifacts
+          path: release-payload/
+
+      - name: Filter Python Packages for PyPI
+        run: |
+          mkdir -p pypi-dist
+          cp release-payload/dist/*.whl pypi-dist/ 2>/dev/null || true
+          cp release-payload/dist/*.tar.gz pypi-dist/ 2>/dev/null || true
+          cp release-payload/*.whl pypi-dist/ 2>/dev/null || true
+          cp release-payload/*.tar.gz pypi-dist/ 2>/dev/null || true
+          ls -la pypi-dist/
+
+      - name: Publish Package to PyPI (OIDC - Zero Secrets Stored)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: pypi-dist/
+          skip-existing: true
+          verbose: true
