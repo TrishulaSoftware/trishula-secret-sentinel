@@ -1,9 +1,9 @@
 """Trishula Secret Sentinel v1.1 - Test Suite (102 tests across 12 categories)"""
-import os, sys, json, tempfile, hashlib, io, shutil, subprocess, contextlib
+import contextlib, os, sys, json, tempfile, hashlib, io, shutil, subprocess
 from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from secret_sentinel import (SecretSentinel, Finding, SECRET_PATTERNS, SKIP_EXTENSIONS,
+from secret_sentinel import (SecretSentinel, Finding, SECRET_PATTERNS,
                              main as cli_main, verify_attestation, merkle_root)
 
 PASSED = 0; FAILED = 0

@@ -32,11 +32,12 @@ CLI usage:
 
 import argparse
 import hashlib
+import io
 import json
 import math
 import os
 import re
-import subprocess
+import subprocess  # nosec B404 - required for git staged/history inspection with fixed list arguments
 import sys
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
@@ -374,7 +375,7 @@ class SecretSentinel:
     @staticmethod
     def _run_git(args: list, cwd: str, timeout: int = 120) -> str:
         try:
-            result = subprocess.run(
+            result = subprocess.run(  # nosec B603 B607 - git argv is list-based, no shell=True, fixed executable
                 ["git", "-c", "core.quotepath=off", *args], cwd=cwd,
                 capture_output=True, text=True, encoding="utf-8", errors="replace",
                 timeout=timeout)
@@ -617,7 +618,7 @@ def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         try:
             sys.stdout.reconfigure(encoding="utf-8")
-        except Exception:
+        except (AttributeError, io.UnsupportedOperation, ValueError):
             pass
 
     common = argparse.ArgumentParser(add_help=False)
