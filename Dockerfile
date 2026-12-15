@@ -1,5 +1,5 @@
 # Trishula Secret Sentinel - Sovereign Container Image
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 
 LABEL org.opencontainers.image.title="Trishula Secret Sentinel" \
       org.opencontainers.image.description="Air-gapped secret scanner. 34 patterns, entropy analysis, SHA3-512 Merkle attestation. Zero dependencies." \
