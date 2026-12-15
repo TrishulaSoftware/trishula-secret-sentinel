@@ -2,7 +2,12 @@
 
 **Air-gapped secret scanner for codebases and AI coding agents. Zero dependencies. Content-bound, tamper-evident scan attestation.**
 
-[![CI](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions)
+[![PyPI](https://img.shields.io/pypi/v/trishula-secret-sentinel?color=blue&label=PyPI)](https://pypi.org/project/trishula-secret-sentinel/)
+[![CI Verify](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/ci-verify.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/ci-verify.yml)
+[![Cross-OS Matrix](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/cross-os-matrix.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/cross-os-matrix.yml)
+[![CodeQL](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/codeql.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/codeql.yml)
+[![Bandit SAST](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/bandit-sast.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/bandit-sast.yml)
+[![Docker GHCR](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/docker-ghcr.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-secret-sentinel/actions/workflows/docker-ghcr.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Tests: 102/102](https://img.shields.io/badge/tests-102%2F102-brightgreen.svg)]()
